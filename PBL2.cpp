@@ -1,15 +1,13 @@
 #include<iostream>
-#include "food.cpp"
+// #include "food.cpp"
+#include "time.cpp"
+#include "money.cpp"
+#include "user.cpp"
+#include "bill.cpp"
 using namespace std;
 
+const int Debt = 1'000'000;
+
 int main() {
-    Menu menu;
-
-    menu.addItem(Menuitem("F01", "Instant Noodles", 25000, 50));
-    menu.addItem(Menuitem("F02", "Fried Rice", 40000, 20));
-    menu.addItem(Menuitem("D01", "Iced Coffee", 20000, 30));
-    menu.addItem(Menuitem("D02", "Milk Tea", 30000, 25));
-
-    menu.displayMenu();
-
+    return 0;
 }
