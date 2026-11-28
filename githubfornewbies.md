@@ -9,4 +9,4 @@ git commit -m "description"
 git push 
 
 # Download file 
-git pull
+git pull origin main
