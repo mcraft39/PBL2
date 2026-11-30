@@ -11,6 +11,7 @@ qt_add_executable(internetcafe
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    addcustomerdialog.h addcustomerdialog.cpp addcustomerdialog.ui
 )
 
 target_link_libraries(internetcafe

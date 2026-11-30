@@ -20,15 +20,15 @@
       <x>0</x>
       <y>0</y>
       <width>1581</width>
-      <height>881</height>
+      <height>861</height>
      </rect>
     </property>
     <property name="currentIndex">
-     <number>1</number>
+     <number>0</number>
     </property>
     <widget class="QWidget" name="tabcomputers">
      <attribute name="title">
-      <string>Tab 1</string>
+      <string>Computers</string>
      </attribute>
      <widget class="QWidget" name="verticalLayoutWidget">
       <property name="geometry">
@@ -45,7 +45,6 @@
          <property name="font">
           <font>
            <pointsize>16</pointsize>
-           <weight>75</weight>
            <bold>true</bold>
           </font>
          </property>
@@ -69,7 +68,7 @@
         <x>0</x>
         <y>80</y>
         <width>1581</width>
-        <height>761</height>
+        <height>641</height>
        </rect>
       </property>
       <property name="sizePolicy">
@@ -85,16 +84,16 @@
        </size>
       </property>
       <property name="layoutDirection">
-       <enum>Qt::LeftToRight</enum>
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
       </property>
       <property name="editTriggers">
-       <set>QAbstractItemView::NoEditTriggers</set>
+       <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
       </property>
       <property name="alternatingRowColors">
        <bool>true</bool>
       </property>
       <property name="selectionBehavior">
-       <enum>QAbstractItemView::SelectRows</enum>
+       <enum>QAbstractItemView::SelectionBehavior::SelectItems</enum>
       </property>
       <property name="rowCount">
        <number>5</number>
@@ -102,11 +101,11 @@
       <property name="columnCount">
        <number>4</number>
       </property>
-      <attribute name="horizontalHeaderDefaultSectionSize">
-       <number>300</number>
-      </attribute>
       <attribute name="horizontalHeaderMinimumSectionSize">
        <number>39</number>
+      </attribute>
+      <attribute name="horizontalHeaderDefaultSectionSize">
+       <number>300</number>
       </attribute>
       <row/>
       <row/>
@@ -134,7 +133,7 @@
        </property>
       </column>
      </widget>
-     <widget class="QWidget" name="">
+     <widget class="QWidget" name="layoutWidget">
       <property name="geometry">
        <rect>
         <x>10</x>
@@ -185,7 +184,7 @@
     </widget>
     <widget class="QWidget" name="tabuser">
      <attribute name="title">
-      <string>Tab 2</string>
+      <string>Customers</string>
      </attribute>
      <widget class="QLabel" name="lblCustomerTitle">
       <property name="geometry">
@@ -199,12 +198,11 @@
       <property name="font">
        <font>
         <pointsize>12</pointsize>
-        <weight>75</weight>
         <bold>true</bold>
        </font>
       </property>
       <property name="contextMenuPolicy">
-       <enum>Qt::NoContextMenu</enum>
+       <enum>Qt::ContextMenuPolicy::NoContextMenu</enum>
       </property>
       <property name="text">
        <string>Customers</string>
@@ -272,9 +270,12 @@
        <rect>
         <x>10</x>
         <y>100</y>
-        <width>621</width>
+        <width>1001</width>
         <height>601</height>
        </rect>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
       </property>
       <attribute name="horizontalHeaderDefaultSectionSize">
        <number>100</number>
@@ -310,7 +311,7 @@
        </property>
       </column>
      </widget>
-     <widget class="QWidget" name="">
+     <widget class="QWidget" name="layoutWidget">
       <property name="geometry">
        <rect>
         <x>11</x>
@@ -361,21 +362,224 @@
     </widget>
     <widget class="QWidget" name="taborders">
      <attribute name="title">
-      <string>Page</string>
+      <string>Orders</string>
      </attribute>
+     <widget class="QLabel" name="lblOrderMethod">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>10</y>
+        <width>81</width>
+        <height>19</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Order for</string>
+      </property>
+     </widget>
+     <widget class="QGroupBox" name="grpOrderHistory">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>480</y>
+        <width>891</width>
+        <height>341</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <bold>true</bold>
+       </font>
+      </property>
+      <property name="title">
+       <string>Order History</string>
+      </property>
+      <widget class="QTableWidget" name="tableOrderHistory">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>20</y>
+         <width>891</width>
+         <height>271</height>
+        </rect>
+       </property>
+       <attribute name="horizontalHeaderMinimumSectionSize">
+        <number>39</number>
+       </attribute>
+       <attribute name="horizontalHeaderDefaultSectionSize">
+        <number>150</number>
+       </attribute>
+       <attribute name="verticalHeaderMinimumSectionSize">
+        <number>23</number>
+       </attribute>
+       <attribute name="verticalHeaderDefaultSectionSize">
+        <number>30</number>
+       </attribute>
+       <attribute name="verticalHeaderStretchLastSection">
+        <bool>true</bool>
+       </attribute>
+       <column>
+        <property name="text">
+         <string>Order ID</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Customer ID</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Customer Name</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Items</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>Total (VND)</string>
+        </property>
+       </column>
+      </widget>
+      <widget class="QPushButton" name="btnViewOrderDetails">
+       <property name="geometry">
+        <rect>
+         <x>10</x>
+         <y>300</y>
+         <width>201</width>
+         <height>27</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="text">
+        <string>View Order Details</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>40</y>
+        <width>501</width>
+        <height>411</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QComboBox" name="cmbOrderMethod">
+         <property name="currentText">
+          <string>Customer / Computer</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>Customer / Computer</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblProductTitle">
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Available Products</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tableProducts"/>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnAddToOrder">
+         <property name="text">
+          <string>Add To Order</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="layoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>540</x>
+        <y>40</y>
+        <width>381</width>
+        <height>411</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QComboBox" name="cmbOrderTarget">
+         <item>
+          <property name="text">
+           <string>Select customer...</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblOrderTitle">
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Current Order</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tableOrder"/>
+       </item>
+       <item>
+        <widget class="QLabel" name="lblTotal">
+         <property name="font">
+          <font>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>Total: 0VND</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnRemoveFromOrder">
+         <property name="text">
+          <string>Remove Item</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnCheckout">
+         <property name="text">
+          <string>Checkout</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
     </widget>
    </widget>
   </widget>
-  <widget class="QMenuBar" name="menubar">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>0</y>
-     <width>1585</width>
-     <height>21</height>
-    </rect>
-   </property>
-  </widget>
+  <widget class="QMenuBar" name="menubar"/>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
  <resources/>
